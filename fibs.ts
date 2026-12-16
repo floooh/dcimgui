@@ -20,6 +20,10 @@ export function addTarget(b: Builder, name: string, subdir: string) {
         t.addIncludeDirectories({ dirs: ['.'], scope: 'public' });
         if (b.isMsvc()) {
             t.addCompileOptions(['/wd4190']);
+            t.addCompileOptions({
+                opts: ['/wd5287'],
+                scope: 'interface',
+            })
         } else {
             t.addCompileOptions(['-Wno-unused-function'])
         }
